@@ -77,13 +77,13 @@ test('achievement eligibility rules cover first completion, all islands, perfect
   assert.equal(ACHIEVEMENTS.length,6);
 });
 
-test('IndexedDB v1-to-v2 schema upgrade adds stores without replacing existing stores', () => {
+test('IndexedDB v1-to-v3 schema upgrade adds stores without replacing existing stores', () => {
   const names=new Set(['players','progress','results']);
   const fake={objectStoreNames:{contains:name=>names.has(name)},createObjectStore:(name,options)=>{names.add(name);return{name,options};}};
   upgradeSchema(fake);
-  assert.equal(DB_VERSION,2);
+  assert.equal(DB_VERSION,3);
   for(const name of STORE_NAMES) assert.ok(names.has(name));
-  assert.equal(names.size,6);
+  assert.equal(names.size,8);
 });
 
 test('progress replay preserves best score and does not award duplicate crystals', async () => {

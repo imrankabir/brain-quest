@@ -1,7 +1,7 @@
 const DB_NAME='brainquest-db';
-export const DB_VERSION=2;
-export const STORE_NAMES=Object.freeze(['players','progress','results','skills','achievements','dailyActivity']);
-export function upgradeSchema(db){const paths={players:'id',progress:'id',results:'id',skills:'id',achievements:'id',dailyActivity:'id'};for(const [name,keyPath] of Object.entries(paths))if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath});}
+export const DB_VERSION=3;
+export const STORE_NAMES=Object.freeze(['players','progress','results','skills','achievements','dailyActivity','parentAuth','parentSettings']);
+export function upgradeSchema(db){const paths={players:'id',progress:'id',results:'id',skills:'id',achievements:'id',dailyActivity:'id',parentAuth:'id',parentSettings:'id'};for(const [name,keyPath] of Object.entries(paths))if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath});}
 export class Database{
  constructor(){this.db=null;this.fallback=false;}
  async open(){if(typeof indexedDB==='undefined'){this.fallback=true;return;}try{this.db=await new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>upgradeSchema(req.result);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Database upgrade is blocked by another open tab.'));});this.db.onversionchange=()=>this.db?.close();}catch(error){console.warn('IndexedDB unavailable; using local fallback',error);this.fallback=true;}}

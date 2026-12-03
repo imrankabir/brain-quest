@@ -1,8 +1,11 @@
 {
   "name": "brainquest",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "Development-only test metadata; the production app is a static frontend.",
-  "scripts": { "test": "node --test tests/*.test.mjs tests/smoke-test.mjs" }
+  "description": "Bilingual educational adventure PWA for children; static frontend.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs tests/smoke-test.mjs",
+    "check": "find js tests -type f \\( -name '*.js' -o -name '*.mjs' \\) -print0 | xargs -0 -n1 node --check"
+  }
 }
